@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Generator Surat Lamaran & CV</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 4 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"/>
+  <!-- AdminLTE 3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/css/adminlte.min.css"/>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+
+  <style>
+    :root {
+      --primary: #1a3a5c;
+      --accent: #c8963e;
+      --light-bg: #f4f6f8;
+      --card-bg: #ffffff;
+      --text-dark: #1c2b3a;
+      --text-muted: #6c7a89;
+      --border: #dde3ea;
+      --success: #2e7d52;
+    }
+
+    body { font-family: 'Source Serif 4', serif; background: var(--light-bg); color: var(--text-dark); }
+
+    /* Sidebar */
+    .main-sidebar { background: var(--primary) !important; }
+    .main-sidebar .brand-link { background: #122740 !important; border-bottom: 2px solid var(--accent); }
+    .brand-text { font-family: 'Playfair Display', serif; color: #fff !important; letter-spacing: 0.5px; font-size: 1rem; }
+    .sidebar .nav-link { color: #b8c8d8 !important; font-size: 0.88rem; letter-spacing: 0.3px; }
+    .sidebar .nav-link.active, .sidebar .nav-link:hover { color: #fff !important; background: rgba(200,150,62,0.18) !important; border-left: 3px solid var(--accent); }
+    .sidebar .nav-link i { color: var(--accent); }
+    .nav-header { color: #7a9bb8 !important; font-size: 0.7rem; letter-spacing: 1.5px; font-family: 'Fira Code', monospace; }
+
+    /* Navbar */
+    .main-header { background: #fff !important; border-bottom: 2px solid var(--border); }
+    .navbar-brand { font-family: 'Playfair Display', serif; color: var(--primary) !important; font-size: 1.1rem; }
+
+    /* Content */
+    .content-wrapper { background: var(--light-bg); }
+    .content-header h1 { font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.5rem; }
+    .breadcrumb-item a { color: var(--accent); }
+
+    /* Cards */
+    .card { border: none; border-radius: 10px; box-shadow: 0 2px 12px rgba(26,58,92,0.08); }
+    .card-header { background: linear-gradient(135deg, var(--primary), #234870); color: #fff; border-radius: 10px 10px 0 0 !important; font-family: 'Playfair Display', serif; font-size: 1rem; }
+    .card-header .card-title { font-size: 1rem; margin: 0; }
+    .card-header i { color: var(--accent); margin-right: 8px; }
+
+    /* Buttons */
+    .btn-primary { background: var(--primary); border-color: var(--primary); border-radius: 6px; font-size: 0.85rem; }
+    .btn-primary:hover { background: #234870; border-color: #234870; }
+    .btn-success { background: var(--success); border-color: var(--success); border-radius: 6px; font-size: 0.85rem; }
+    .btn-warning { background: var(--accent); border-color: var(--accent); color: #fff; border-radius: 6px; font-size: 0.85rem; }
+    .btn-warning:hover { background: #b07d2e; color: #fff; }
+    .btn-danger { border-radius: 6px; font-size: 0.8rem; }
+    .btn-outline-secondary { border-radius: 6px; font-size: 0.82rem; }
+
+    /* Form */
+    .form-control { border-radius: 6px; border-color: var(--border); font-size: 0.87rem; font-family: 'Source Serif 4', serif; }
+    .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 0.15rem rgba(200,150,62,0.2); }
+    label { font-weight: 600; font-size: 0.82rem; color: var(--text-dark); letter-spacing: 0.2px; }
+    .form-group { margin-bottom: 0.85rem; }
+    .section-label { font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1rem; border-bottom: 2px solid var(--accent); padding-bottom: 4px; margin-bottom: 14px; margin-top: 8px; }
+    .input-group-text { background: var(--primary); color: #fff; border-color: var(--primary); font-size: 0.82rem; }
+
+    /* Photo Upload */
+    .photo-upload-box { width: 120px; height: 150px; border: 2px dashed var(--accent); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; background: #faf8f4; overflow: hidden; position: relative; transition: border-color 0.2s; }
+    .photo-upload-box:hover { border-color: var(--primary); background: #f0f4f8; }
+    .photo-upload-box img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+    .photo-upload-box .upload-placeholder { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 0.75rem; text-align: center; padding: 8px; z-index: 1; }
+    .photo-upload-box .upload-placeholder i { font-size: 1.8rem; color: var(--accent); margin-bottom: 4px; }
+
+    /* Lampiran dynamic */
+    .lampiran-item { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .lampiran-item input { flex: 1; }
+
+    /* Tabs */
+    .nav-tabs .nav-link { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--text-muted); border-radius: 8px 8px 0 0; }
+    .nav-tabs .nav-link.active { color: var(--primary); border-color: var(--border) var(--border) #fff; font-weight: 700; }
+
+    /* =========================
+       A4 PREVIEW
+    ========================= */
+    .preview-container { display: none; }
+    .preview-container.show { display: block; }
+
+    /* A4 Paper */
+    .a4-paper {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      padding: 18mm 20mm 18mm 25mm;
+      background: #fff;
+      margin: 0 auto;
+      box-shadow: 0 4px 24px rgba(26,58,92,0.18);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #000;
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .a4-paper * { box-sizing: border-box; }
+
+    /* Surat Lamaran Preview */
+    .surat-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6mm; }
+    .surat-kota-tanggal { text-align: left; font-size: 11pt; }
+    .surat-foto { width: 35mm; height: 45mm; border: 1px solid #999; object-fit: cover; flex-shrink: 0; }
+    .surat-perihal { margin-bottom: 5mm; }
+    .surat-perihal table { font-size: 11pt; border-collapse: collapse; }
+    .surat-perihal td { padding: 1px 4px 1px 0; vertical-align: top; }
+    .surat-tujuan { margin-bottom: 5mm; font-size: 11pt; }
+    .surat-tujuan p { margin: 0; }
+    .surat-body { text-align: justify; font-size: 11pt; margin-bottom: 4mm; }
+    .surat-body p { margin-bottom: 2mm; }
+    .surat-datadiri { font-size: 11pt; margin-bottom: 3mm; }
+    .surat-datadiri table { border-collapse: collapse; width: 100%; }
+    .surat-datadiri td { padding: 1px 4px; vertical-align: top; }
+    .surat-datadiri td:first-child { width: 38mm; white-space: nowrap; }
+    .surat-datadiri td:nth-child(2) { width: 8px; text-align: center; }
+    .surat-lampiran { font-size: 10.5pt; margin-bottom: 3mm; }
+    .surat-lampiran ol { margin: 2mm 0 0 0; padding-left: 6mm; }
+    .surat-lampiran li { margin-bottom: 0.5mm; }
+    .surat-penutup { font-size: 11pt; margin-bottom: 3mm; }
+    .surat-ttd { display: flex; justify-content: flex-end; }
+    .surat-ttd-box { text-align: center; font-size: 11pt; }
+    .surat-ttd-box .ttd-space { height: 14mm; }
+
+    /* CV Preview */
+    .cv-header-section { display: flex; gap: 6mm; margin-bottom: 5mm; align-items: flex-start; }
+    .cv-photo { width: 30mm; height: 40mm; border: 1px solid #888; object-fit: cover; flex-shrink: 0; }
+    .cv-photo-placeholder { width: 30mm; height: 40mm; border: 1px solid #888; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 9pt; color: #888; flex-shrink: 0; }
+    .cv-title-main { font-size: 15pt; font-weight: bold; font-family: 'Times New Roman', serif; text-align: center; margin-bottom: 1mm; letter-spacing: 1px; text-decoration: underline; }
+    .cv-subtitle { font-size: 10pt; text-align: center; margin-bottom: 3mm; color: #333; }
+    .cv-section-title { font-size: 11pt; font-weight: bold; text-decoration: underline; margin-bottom: 2mm; margin-top: 3mm; }
+    .cv-datapribadi table { border-collapse: collapse; font-size: 10.5pt; width: 100%; }
+    .cv-datapribadi td { padding: 1px 4px 1px 0; vertical-align: top; }
+    .cv-datapribadi td:first-child { width: 42mm; }
+    .cv-datapribadi td:nth-child(2) { width: 10px; }
+    .cv-pend-table { font-size: 10.5pt; border-collapse: collapse; width: 100%; }
+    .cv-pend-table th { border: 1px solid #888; padding: 1.5mm 2mm; background: #f2f2f2; font-size: 10pt; text-align: center; }
+    .cv-pend-table td { border: 1px solid #888; padding: 1.5mm 2mm; font-size: 10pt; vertical-align: top; }
+    .cv-penutup { font-size: 10.5pt; text-align: justify; margin-top: 4mm; }
+    .cv-ttd { display: flex; justify-content: flex-end; margin-top: 3mm; }
+    .cv-ttd-box { text-align: center; font-size: 10.5pt; }
+    .cv-ttd-box .ttd-space { height: 13mm; }
+
+    /* Print styles */
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area { position: absolute; left: 0; top: 0; width: 210mm; }
+      .a4-paper { box-shadow: none; margin: 0; }
+      @page { size: A4; margin: 0; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .a4-paper { width: 100%; min-height: auto; max-height: none; padding: 10mm 8mm; }
+    }
+
+    /* Info badge */
+    .badge-section { background: #e8f0f7; border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 0.8rem; color: var(--primary); margin-bottom: 14px; }
+
+    /* Small section divider */
+    .sub-section { background: #f7f9fb; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; border: 1px solid var(--border); }
+    .sub-section-title { font-family: 'Playfair Display', serif; font-size: 0.88rem; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+
+    /* Edu/work row */
+    .dynamic-row { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 10px; margin-bottom: 8px; }
+    .dynamic-row .row { margin: 0 -4px; }
+    .dynamic-row .col, .dynamic-row [class*='col-'] { padding: 0 4px; }
+  </style>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+  <!-- Navbar -->
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <span class="navbar-brand">Generator Surat Lamaran &amp; CV</span>
+      </li>
+    </ul>
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+        <span class="nav-link text-muted" style="font-size:0.8rem;font-family:'Fira Code',monospace;" id="clock-display"></span>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <a href="#" class="brand-link">
+      <i class="fas fa-file-alt ml-2 mr-2" style="color:var(--accent)"></i>
+      <span class="brand-text font-weight-light">SuratKu Pro</span>
+    </a>
+    <div class="sidebar">
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+          <li class="nav-header">MENU UTAMA</li>
+          <li class="nav-item">
+            <a href="#" class="nav-link active" onclick="showPage('lamaran', this)">
+              <i class="fas fa-envelope-open-text nav-icon"></i>
+              <p>Surat Lamaran Kerja</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" onclick="showPage('cv', this)">
+              <i class="fas fa-id-card nav-icon"></i>
+              <p>Curriculum Vitae (CV)</p>
+            </a>
+          </li>
+          <li class="nav-header">PANDUAN</li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" onclick="showPage('panduan', this)">
+              <i class="fas fa-question-circle nav-icon"></i>
+              <p>Cara Penggunaan</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Content Wrapper -->
+  <div class="content-wrapper">
+
+    <!-- ===================== PAGE: LAMARAN ===================== -->
+    <div id="page-lamaran">
+      <div class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+            <div class="col-sm-6">
+              <h1><i class="fas fa-envelope-open-text mr-2" style="color:var(--accent)"></i>Surat Lamaran Kerja</h1>
+            </div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-right">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item active">Surat Lamaran</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <!-- FORM -->
+            <div class="col-lg-6 col-md-12">
+              <div class="card">
+                <div class="card-header">
+                  <i class="fas fa-edit"></i>
+                  <span class="card-title">Form Isian Surat Lamaran</span>
+                </div>
+                <div class="card-body" style="max-height:78vh;overflow-y:auto;padding:14px;">
+
+                  <div class="badge-section">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    Isi semua kolom lalu klik <strong>Generate Pratinjau</strong> untuk melihat hasil surat.
+                  </div>
+
+                  <!-- Foto -->
+                  <div class="section-label"><i class="fas fa-camera mr-1"></i>Pas Foto (Pojok Kanan Atas)</div>
+                  <div class="form-group d-flex align-items-center gap-3">
+                    <div>
+                      <div class="photo-upload-box" onclick="document.getElementById('fotoLamaran').click()" id="fotoBoxLamaran">
+                        <div class="upload-placeholder" id="fotoPlaceholderLamaran">
+                          <i class="fas fa-user-circle"></i>
+                          <span>Klik upload<br/>foto (3x4)</span>
+                        </div>
+                      </div>
+                      <input type="file" id="fotoLamaran" accept="image/*" style="display:none" onchange="previewPhoto('fotoLamaran','fotoBoxLamaran','fotoPlaceholderLamaran','fotoPreviewLamaran')"/>
+                    </div>
+                    <div style="margin-left:12px;font-size:0.79rem;color:var(--text-muted);">
+                      <i class="fas fa-info-circle text-warning mr-1"></i>Format JPG/PNG<br/>Ukuran 3x4 atau 4x6<br/>Maks. 2MB
+                    </div>
+                  </div>
+                  <input type="hidden" id="fotoPreviewLamaran"/>
+
+                  <!-- Tempat & Tanggal -->
+                  <div class="section-label"><i class="fas fa-calendar-alt mr-1"></i>Tempat &amp; Tanggal</div>
+                  <div class="form-row">
+                    <div class="form-group col-7">
+                      <label>Kota Penulisan</label>
+                      <input type="text" class="form-control" id="kotaSurat" placeholder="cth: Jakarta"/>
+                    </div>
+                    <div class="form-group col-5">
+                      <label>Tanggal</label>
+                      <input type="text" class="form-control" id="tanggalSurat" readonly style="background:#f7f9fb;"/>
+                    </div>
+                  </div>
+
+                  <!-- Perihal & Tujuan -->
+                  <div class="section-label"><i class="fas fa-paper-plane mr-1"></i>Perihal &amp; Tujuan Surat</div>
+                  <div class="form-group">
+                    <label>Perihal</label>
+                    <input type="text" class="form-control" id="perihal" value="Lamaran Pekerjaan"/>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group col-12">
+                      <label>Kepada Yth. (Nama/Jabatan)</label>
+                      <input type="text" class="form-control" id="tujuanNama" placeholder="cth: HRD Manager / Bapak/Ibu Pimpinan"/>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Di (Nama Perusahaan)</label>
+                    <input type="text" class="form-control" id="tujuanPerusahaan" placeholder="cth: PT. Maju Bersama Indonesia"/>
+                  </div>
+                  <div class="form-group">
+                    <label>Alamat Perusahaan</label>
+                    <input type="text" class="form-control" id="tujuanAlamat" placeholder="cth: Jl. Sudirman No. 10, Jakarta Pusat"/>
+                  </div>
+
+                  <!-- Posisi & Sumber -->
+                  <div class="section-label"><i class="fas fa-briefcase mr-1"></i>Posisi &amp; Sumber Informasi</div>
+                  <div class="form-row">
+                    <div class="form-group col-12">
+                      <label>Posisi yang Dilamar</label>
+                      <input type="text" class="form-control" id="posisi" placeholder="cth: Staff Administrasi / Programmer / Akuntan"/>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Prestasi / Keunggulan Diri <span class="text-muted font-weight-normal">(singkat)</span></label>
+                    <input type="text" class="form-control" id="prestasi" placeholder="cth: Berpengalaman 3 tahun di bidang keuangan"/>
+                  </div>
+                  <div class="form-group">
+                    <label>Sumber Informasi Lowongan <span class="text-muted font-weight-normal">(opsional)</span></label>
+                    <input type="text" class="form-control" id="sumberInfo" placeholder="cth: LinkedIn / Website Perusahaan / Koran Kompas"/>
+                  </div>
+
+                  <!-- Data Diri -->
+                  <div class="section-label"><i class="fas fa-user mr-1"></i>Data Diri Pelamar</div>
+                  <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" class="form-control" id="namaLengkap" placeholder="Nama Lengkap (tanpa singkatan)"/>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label>Tempat Lahir</label>
+                      <input type="text" class="form-control" id="tempatLahir" placeholder="cth: Bandung"/>
+                    </div>
+                    <div class="form-group col-6">
+                      <label>Tanggal Lahir</label>
+                      <input type="date" class="form-control" id="tanggalLahir"/>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label>Jenis Kelamin</label>
+                      <select class="form-control" id="jenisKelamin">
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                      </select>
+                    </div>
+                    <div class="form-group col-6">
+                      <label>Pendidikan Terakhir</label>
+                      <select class="form-control" id="pendidikanTerakhir">
+                        <option>SD</option><option>SMP</option><option>SMA/SMK</option>
+                        <option>D1</option><option>D2</option><option>D3</option>
+                        <option selected>S1</option><option>S2</option><option>S3</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Jurusan / Program Studi</label>
+                    <input type="text" class="form-control" id="jurusan" placeholder="cth: Teknik Informatika / Akuntansi"/>
+                  </div>
+                  <div class="form-group">
+                    <label>Alamat Lengkap</label>
+                    <textarea class="form-control" id="alamatPelamar" rows="2" placeholder="Jl. ... No. ... RT/RW ... Kel/Desa ... Kec. ... Kab/Kota ..."></textarea>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label>No. HP / Telepon</label>
+                      <input type="text" class="form-control" id="noHp" placeholder="cth: 08123456789"/>
+                    </div>
+                    <div class="form-group col-6">
+                      <label>E-Mail</label>
+                      <input type="email" class="form-control" id="emailPelamar" placeholder="nama@email.com"/>
+                    </div>
+                  </div>
+
+                  <!-- Lampiran -->
+                  <div class="section-label"><i class="fas fa-paperclip mr-1"></i>Lampiran Terlampir</div>
+                  <div id="lampiranList">
+                    <div class="lampiran-item">
+                      <input type="text" class="form-control" value="Curriculum Vitae (CV) / Daftar Riwayat Hidup"/>
+                      <button class="btn btn-danger btn-sm" onclick="hapusLampiran(this)" title="Hapus"><i class="fas fa-trash"></i></button>
+                    </div>
+                    <div class="lampiran-item">
+                      <input type="text" class="form-control" value="Foto copy Ijazah"/>
+                      <button class="btn btn-danger btn-sm" onclick="hapusLampiran(this)" title="Hapus"><i class="fas fa-trash"></i></button>
+                    </div>
+                    <div class="lampiran-item">
+                      <input type="text" class="form-control" value="Foto copy KTP"/>
+                      <button class="btn btn-danger btn-sm" onclick="hapusLampiran(this)" title="Hapus"><i class="fas fa-trash"></i></button>
+                    </div>
+                    <div class="lampiran-item">
+                      <input type="text" class="form-control" value="Foto copy SKCK"/>
+                      <button class="btn btn-danger btn-sm" onclick="hapusLampiran(this)" title="Hapus"><i class="fas fa-trash"></i></button>
+                    </div>
+                    <div class="lampiran-item">
+                      <input type="text" class="form-control" value="Pas foto terbaru"/>
+                      <button class="btn btn-danger btn-sm" onclick="hapusLampiran(this)" title="Hapus"><i class="fas fa-trash"></i></button>
+                    </div>
+                    <div class="lampiran-item">
+                      <input type="text" class="form-control" value="Sertifikat pelatihan tentang kewirausahaan"/>
+                      <button class="btn btn-danger btn-sm" onclick="hapusLampiran(this)" title="Hapus"><i class="fas fa-trash"></i></button>
+                    </div>
+                    <div class="lampiran-item">
+                      <input type="text" class="form-control" value="Surat keterangan sehat dari dokter"/>
+                      <button class="btn btn-danger btn-sm" onclick="hapusLampiran(this)" title="Hapus"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </div>
+                  <button class="btn btn-outline-secondary btn-sm mt-1 mb-3" onclick="tambahLampiran()">
+                    <i class="fas fa-plus mr-1"></i>Tambah Lampiran
+                  </button>
+
+                  <hr/>
+                  <button class="btn btn-primary btn-block" onclick="generateLamaran()">
+                    <i class="fas fa-eye mr-1"></i>Generate Pratinjau Surat
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PREVIEW -->
+            <div class="col-lg-6 col-md-12">
+              <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <span><i class="fas fa-file-alt"></i><span class="card-title">Pratinjau Surat Lamaran</span></span>
+                  <button class="btn btn-warning btn-sm" onclick="cetakSurat('lamaranResult')">
+                    <i class="fas fa-print mr-1"></i>Cetak / PDF
+                  </button>
+                </div>
+                <div class="card-body" style="background:#c8c8c8;padding:20px;min-height:400px;overflow-y:auto;">
+                  <div style="text-align:center;color:#888;padding:50px 20px;" id="lamaranPlaceholder">
+                    <i class="fas fa-file-alt" style="font-size:3rem;color:#bbb;"></i>
+                    <p class="mt-3" style="font-family:'Fira Code',monospace;font-size:0.8rem;">Isi form dan klik Generate untuk melihat pratinjau surat.</p>
+                  </div>
+                  <div id="lamaranResult" style="display:none;">
+                    <div class="a4-paper" id="lamaranPaper"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE: CV ===================== -->
+    <div id="page-cv" style="display:none">
+      <div class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+            <div class="col-sm-6">
+              <h1><i class="fas fa-id-card mr-2" style="color:var(--accent)"></i>Curriculum Vitae (CV)</h1>
+            </div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-right">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item active">CV</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <!-- FORM CV -->
+            <div class="col-lg-6 col-md-12">
+              <div class="card">
+                <div class="card-header">
+                  <i class="fas fa-edit"></i>
+                  <span class="card-title">Form Isian Curriculum Vitae</span>
+                </div>
+                <div class="card-body" style="max-height:78vh;overflow-y:auto;padding:14px;">
+
+                  <div class="badge-section">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    Isi data secara lengkap. Klik <strong>Generate CV</strong> untuk melihat hasil.
+                  </div>
+
+                  <!-- A. Data Pribadi -->
+                  <div class="section-label"><i class="fas fa-user mr-1"></i>A. Data Pribadi</div>
+
+                  <!-- Foto CV -->
+                  <div class="form-group">
+                    <label>Pas Foto 4x6 (Pojok Kiri Atas CV)</label>
+                    <div class="d-flex align-items-center">
+                      <div class="photo-upload-box" style="width:96px;height:128px;" onclick="document.getElementById('fotoCV').click()" id="fotoBoxCV">
+                        <div class="upload-placeholder" id="fotoPlaceholderCV">
+                          <i class="fas fa-user-circle"></i>
+                          <span>Upload<br/>4x6</span>
+                        </div>
+                      </div>
+                      <input type="file" id="fotoCV" accept="image/*" style="display:none" onchange="previewPhoto('fotoCV','fotoBoxCV','fotoPlaceholderCV','fotoCVPreview')"/>
+                      <div style="margin-left:12px;font-size:0.79rem;color:var(--text-muted);">
+                        Format JPG/PNG<br/>Ukuran 4x6 cm<br/>Maks. 2MB
+                      </div>
+                    </div>
+                    <input type="hidden" id="fotoCVPreview"/>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" class="form-control" id="cvNama" placeholder="Nama lengkap (tanpa gelar di sini)"/>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label>Tempat Lahir</label>
+                      <input type="text" class="form-control" id="cvTempatLahir" placeholder="Kota"/>
+                    </div>
+                    <div class="form-group col-6">
+                      <label>Tanggal Lahir</label>
+                      <input type="date" class="form-control" id="cvTanggalLahir"/>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label>Jenis Kelamin</label>
+                      <select class="form-control" id="cvJenisKelamin">
+                        <option>Laki-laki</option>
+                        <option>Perempuan</option>
+                      </select>
+                    </div>
+                    <div class="form-group col-6">
+                      <label>Kewarganegaraan</label>
+                      <input type="text" class="form-control" id="cvKewarganegaraan" value="Indonesia"/>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label>Status Perkawinan</label>
+                      <select class="form-control" id="cvStatusKawin">
+                        <option>Belum Menikah</option>
+                        <option>Menikah</option>
+                        <option>Cerai</option>
+                      </select>
+                    </div>
+                    <div class="form-group col-6">
+                      <label>Agama</label>
+                      <select class="form-control" id="cvAgama">
+                        <option>Islam</option><option>Kristen</option><option>Katolik</option>
+                        <option>Hindu</option><option>Buddha</option><option>Konghucu</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Alamat Lengkap</label>
+                    <textarea class="form-control" id="cvAlamat" rows="2" placeholder="Jl. ... No. ... RT/RW ... Kel/Desa ... Kec. ... Kab/Kota ..."></textarea>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group col-6">
+                      <label>No. Telepon</label>
+                      <input type="text" class="form-control" id="cvTelepon" placeholder="08xxxxxxxxxx"/>
+                    </div>
+                    <div class="form-group col-6">
+                      <label>Email</label>
+                      <input type="email" class="form-control" id="cvEmail" placeholder="email@domain.com"/>
+                    </div>
+                  </div>
+
+                  <!-- B. Pendidikan Formal -->
+                  <div class="section-label"><i class="fas fa-graduation-cap mr-1"></i>B. Pendidikan Formal</div>
+                  <div id="pendFormalList">
+                    <div class="dynamic-row">
+                      <div class="row">
+                        <div class="col-3"><label style="font-size:0.75rem;">Jenjang</label><input type="text" class="form-control" placeholder="SD/SMP/SMA/D3/S1"/></div>
+                        <div class="col-5"><label style="font-size:0.75rem;">Nama Institusi</label><input type="text" class="form-control" placeholder="Nama Sekolah/Universitas"/></div>
+                        <div class="col-2"><label style="font-size:0.75rem;">Tahun Lulus</label><input type="text" class="form-control" placeholder="2020"/></div>
+                        <div class="col-2 d-flex align-items-end"><button class="btn btn-danger btn-sm w-100" onclick="hapusDynamicRow(this)"><i class="fas fa-trash"></i></button></div>
+                      </div>
+                    </div>
+                    <div class="dynamic-row">
+                      <div class="row">
+                        <div class="col-3"><input type="text" class="form-control" placeholder="Jenjang"/></div>
+                        <div class="col-5"><input type="text" class="form-control" placeholder="Nama Sekolah/Universitas"/></div>
+                        <div class="col-2"><input type="text" class="form-control" placeholder="Tahun"/></div>
+                        <div class="col-2 d-flex align-items-end"><button class="btn btn-danger btn-sm w-100" onclick="hapusDynamicRow(this)"><i class="fas fa-trash"></i></button></div>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="btn btn-outline-secondary btn-sm mb-3" onclick="tambahPendFormal()">
+                    <i class="fas fa-plus mr-1"></i>Tambah Pendidikan Formal
+                  </button>
+
+                  <!-- Pendidikan Non Formal -->
+                  <div class="sub-section-title"><i class="fas fa-certificate mr-1"></i>Pendidikan Non Formal / Kursus / Sertifikat</div>
+                  <div id="pendNonFormalList">
+                    <div class="dynamic-row">
+                      <div class="row">
+                        <div class="col-6"><label style="font-size:0.75rem;">Nama Kursus / Pelatihan</label><input type="text" class="form-control" placeholder="cth: Kursus Komputer MS Office"/></div>
+                        <div class="col-4"><label style="font-size:0.75rem;">Penyelenggara</label><input type="text" class="form-control" placeholder="cth: LKP ABC"/></div>
+                        <div class="col-2 d-flex align-items-end"><button class="btn btn-danger btn-sm w-100" onclick="hapusDynamicRow(this)"><i class="fas fa-trash"></i></button></div>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="btn btn-outline-secondary btn-sm mb-3" onclick="tambahPendNonFormal()">
+                    <i class="fas fa-plus mr-1"></i>Tambah Non Formal
+                  </button>
+
+                  <!-- C. Pengalaman Kerja -->
+                  <div class="section-label"><i class="fas fa-briefcase mr-1"></i>C. Pengalaman Kerja</div>
+                  <div id="pengalamanList">
+                    <div class="dynamic-row">
+                      <div class="row">
+                        <div class="col-5"><label style="font-size:0.75rem;">Nama Perusahaan</label><input type="text" class="form-control" placeholder="PT. / CV. ..."/></div>
+                        <div class="col-3"><label style="font-size:0.75rem;">Jabatan</label><input type="text" class="form-control" placeholder="Staff / Manager"/></div>
+                        <div class="col-2"><label style="font-size:0.75rem;">Periode</label><input type="text" class="form-control" placeholder="2020-2022"/></div>
+                        <div class="col-2 d-flex align-items-end"><button class="btn btn-danger btn-sm w-100" onclick="hapusDynamicRow(this)"><i class="fas fa-trash"></i></button></div>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="btn btn-outline-secondary btn-sm mb-3" onclick="tambahPengalaman()">
+                    <i class="fas fa-plus mr-1"></i>Tambah Pengalaman Kerja
+                  </button>
+
+                  <!-- Kota TTD CV -->
+                  <div class="section-label"><i class="fas fa-map-marker-alt mr-1"></i>Penandatanganan</div>
+                  <div class="form-group">
+                    <label>Kota Pembuatan CV</label>
+                    <input type="text" class="form-control" id="cvKotaTtd" placeholder="cth: Jakarta"/>
+                  </div>
+
+                  <hr/>
+                  <button class="btn btn-primary btn-block" onclick="generateCV()">
+                    <i class="fas fa-eye mr-1"></i>Generate Pratinjau CV
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PREVIEW CV -->
+            <div class="col-lg-6 col-md-12">
+              <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <span><i class="fas fa-file-alt"></i><span class="card-title">Pratinjau CV</span></span>
+                  <button class="btn btn-warning btn-sm" onclick="cetakSurat('cvResult')">
+                    <i class="fas fa-print mr-1"></i>Cetak / PDF
+                  </button>
+                </div>
+                <div class="card-body" style="background:#c8c8c8;padding:20px;min-height:400px;overflow-y:auto;">
+                  <div style="text-align:center;color:#888;padding:50px 20px;" id="cvPlaceholder">
+                    <i class="fas fa-id-card" style="font-size:3rem;color:#bbb;"></i>
+                    <p class="mt-3" style="font-family:'Fira Code',monospace;font-size:0.8rem;">Isi form dan klik Generate untuk melihat pratinjau CV.</p>
+                  </div>
+                  <div id="cvResult" style="display:none;">
+                    <div class="a4-paper" id="cvPaper"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PAGE: PANDUAN ===================== -->
+    <div id="page-panduan" style="display:none">
+      <div class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+            <div class="col-sm-6"><h1><i class="fas fa-question-circle mr-2" style="color:var(--accent)"></i>Cara Penggunaan</h1></div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-right">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item active">Panduan</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-8 offset-md-2">
+              <div class="card">
+                <div class="card-header"><i class="fas fa-book"></i><span class="card-title">Panduan Penggunaan Aplikasi</span></div>
+                <div class="card-body">
+                  <h5 class="section-label">Surat Lamaran Kerja</h5>
+                  <ol style="font-size:0.88rem;line-height:1.9;">
+                    <li>Klik menu <strong>Surat Lamaran Kerja</strong> di sidebar kiri.</li>
+                    <li>Upload pas foto format JPG/PNG (ukuran 3x4).</li>
+                    <li>Isi kota penulisan. Tanggal akan terisi otomatis.</li>
+                    <li>Isi perihal, tujuan surat (nama pejabat dan perusahaan).</li>
+                    <li>Isi posisi yang dilamar dan prestasi/keunggulan diri.</li>
+                    <li>Isi sumber informasi lowongan (opsional).</li>
+                    <li>Isi data diri pelamar secara lengkap.</li>
+                    <li>Tambah atau hapus daftar lampiran sesuai kebutuhan.</li>
+                    <li>Klik tombol <strong>Generate Pratinjau Surat</strong>.</li>
+                    <li>Klik <strong>Cetak / PDF</strong> untuk mencetak atau menyimpan sebagai PDF.</li>
+                  </ol>
+                  <h5 class="section-label">Curriculum Vitae (CV)</h5>
+                  <ol style="font-size:0.88rem;line-height:1.9;">
+                    <li>Klik menu <strong>Curriculum Vitae (CV)</strong> di sidebar.</li>
+                    <li>Upload pas foto 4x6.</li>
+                    <li>Isi data pribadi secara lengkap.</li>
+                    <li>Isi riwayat pendidikan formal (gunakan tombol Tambah jika lebih dari 2).</li>
+                    <li>Isi pendidikan non formal / kursus / pelatihan jika ada.</li>
+                    <li>Isi pengalaman kerja (tambah jika lebih dari 1).</li>
+                    <li>Isi kota pembuatan CV untuk tanda tangan.</li>
+                    <li>Klik <strong>Generate Pratinjau CV</strong> lalu cetak/PDF.</li>
+                  </ol>
+                  <div class="badge-section mt-3">
+                    <i class="fas fa-print mr-1"></i>
+                    <strong>Tips Cetak:</strong> Saat dialog cetak muncul, pilih <em>Simpan sebagai PDF</em> dan atur ukuran kertas ke <strong>A4</strong>, margin <strong>Tidak Ada (None)</strong> agar hasil cetak presisi.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.content-wrapper -->
+
+  <footer class="main-footer" style="font-size:0.78rem;color:var(--text-muted);font-family:'Fira Code',monospace;">
+    <strong>Generator Surat Lamaran &amp; CV</strong> &mdash; Dibuat dengan AdminLTE + Bootstrap.
+    <div class="float-right d-none d-sm-inline-block">v1.0.0 &mdash; <span id="footerDate"></span></div>
+  </footer>
+</div>
+
+<!-- jQuery, Bootstrap, AdminLTE -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/js/adminlte.min.js"></script>
+
+<script>
+// ============================================================
+// UTILITY
+// ============================================================
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni',
+                'Juli','Agustus','September','Oktober','November','Desember'];
+
+function formatTanggal(d) {
+  return d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+function formatTanggalInput(val) {
+  if (!val) return '-';
+  const p = val.split('-');
+  return parseInt(p[2]) + ' ' + BULAN[parseInt(p[1])-1] + ' ' + p[0];
+}
+
+function v(id) { return document.getElementById(id) ? document.getElementById(id).value : ''; }
+function el(id) { return document.getElementById(id); }
+
+const today = new Date();
+const todayStr = formatTanggal(today);
+
+window.onload = function() {
+  el('tanggalSurat').value = todayStr;
+  el('footerDate').textContent = todayStr;
+  updateClock();
+  setInterval(updateClock, 1000);
+};
+
+function updateClock() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  el('clock-display').textContent = pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds());
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showPage(page, link) {
+  ['lamaran','cv','panduan'].forEach(p => {
+    el('page-'+p).style.display = p === page ? 'block' : 'none';
+  });
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  if (link) link.classList.add('active');
+}
+
+// ============================================================
+// PHOTO UPLOAD
+// ============================================================
+function previewPhoto(inputId, boxId, placeholderId, hiddenId) {
+  const file = el(inputId).files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const box = el(boxId);
+    const ph = el(placeholderId);
+    let img = box.querySelector('img');
+    if (!img) { img = document.createElement('img'); box.appendChild(img); }
+    img.src = e.target.result;
+    ph.style.display = 'none';
+    el(hiddenId).value = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ============================================================
+// LAMPIRAN DYNAMIC
+// ============================================================
+function tambahLampiran() {
+  const list = el('lampiranList');
+  const div = document.createElement('div');
+  div.className = 'lampiran-item';
+  div.innerHTML = '<input type="text" class="form-control" placeholder="Isi lampiran tambahan"/><button class="btn btn-danger btn-sm" onclick="hapusLampiran(this)" title="Hapus"><i class="fas fa-trash"></i></button>';
+  list.appendChild(div);
+}
+
+function hapusLampiran(btn) {
+  btn.parentElement.remove();
+}
+
+// ============================================================
+// DYNAMIC ROWS - CV
+// ============================================================
+function hapusDynamicRow(btn) { btn.closest('.dynamic-row').remove(); }
+
+function tambahPendFormal() {
+  const list = el('pendFormalList');
+  const div = document.createElement('div');
+  div.className = 'dynamic-row';
+  div.innerHTML = `<div class="row">
+    <div class="col-3"><input type="text" class="form-control" placeholder="Jenjang"/></div>
+    <div class="col-5"><input type="text" class="form-control" placeholder="Nama Sekolah/Universitas"/></div>
+    <div class="col-2"><input type="text" class="form-control" placeholder="Tahun"/></div>
+    <div class="col-2 d-flex align-items-end"><button class="btn btn-danger btn-sm w-100" onclick="hapusDynamicRow(this)"><i class="fas fa-trash"></i></button></div>
+  </div>`;
+  list.appendChild(div);
+}
+
+function tambahPendNonFormal() {
+  const list = el('pendNonFormalList');
+  const div = document.createElement('div');
+  div.className = 'dynamic-row';
+  div.innerHTML = `<div class="row">
+    <div class="col-6"><input type="text" class="form-control" placeholder="Nama Kursus/Pelatihan"/></div>
+    <div class="col-4"><input type="text" class="form-control" placeholder="Penyelenggara"/></div>
+    <div class="col-2 d-flex align-items-end"><button class="btn btn-danger btn-sm w-100" onclick="hapusDynamicRow(this)"><i class="fas fa-trash"></i></button></div>
+  </div>`;
+  list.appendChild(div);
+}
+
+function tambahPengalaman() {
+  const list = el('pengalamanList');
+  const div = document.createElement('div');
+  div.className = 'dynamic-row';
+  div.innerHTML = `<div class="row">
+    <div class="col-5"><input type="text" class="form-control" placeholder="Nama Perusahaan"/></div>
+    <div class="col-3"><input type="text" class="form-control" placeholder="Jabatan"/></div>
+    <div class="col-2"><input type="text" class="form-control" placeholder="Periode"/></div>
+    <div class="col-2 d-flex align-items-end"><button class="btn btn-danger btn-sm w-100" onclick="hapusDynamicRow(this)"><i class="fas fa-trash"></i></button></div>
+  </div>`;
+  list.appendChild(div);
+}
+
+// ============================================================
+// COLLECT LAMPIRAN
+// ============================================================
+function getLampiran() {
+  const items = el('lampiranList').querySelectorAll('.lampiran-item input');
+  return Array.from(items).map(i => i.value).filter(v => v.trim() !== '');
+}
+
+// ============================================================
+// GENERATE SURAT LAMARAN
+// ============================================================
+function generateLamaran() {
+  const foto = v('fotoPreviewLamaran');
+  const kota = v('kotaSurat') || '[Kota]';
+  const tanggal = v('tanggalSurat') || todayStr;
+  const perihal = v('perihal');
+  const tujuanNama = v('tujuanNama') || '[Nama/Jabatan]';
+  const tujuanPerusahaan = v('tujuanPerusahaan') || '[Nama Perusahaan]';
+  const tujuanAlamat = v('tujuanAlamat') || '[Alamat Perusahaan]';
+  const posisi = v('posisi') || '[Posisi]';
+  const prestasi = v('prestasi');
+  const sumberInfo = v('sumberInfo');
+  const nama = v('namaLengkap') || '[Nama Lengkap]';
+  const tempatLahir = v('tempatLahir') || '-';
+  const tglLahir = formatTanggalInput(v('tanggalLahir'));
+  const jenisKelamin = v('jenisKelamin');
+  const alamat = v('alamatPelamar') || '-';
+  const pendidikan = v('pendidikanTerakhir');
+  const jurusan = v('jurusan');
+  const noHp = v('noHp') || '-';
+  const email = v('emailPelamar') || '-';
+  const lampiranList = getLampiran();
+
+  const fotoHtml = foto
+    ? `<img src="${foto}" class="surat-foto" alt="Pas Foto"/>`
+    : `<div class="surat-foto" style="display:flex;align-items:center;justify-content:center;font-size:8pt;color:#999;border:1px solid #999;background:#f5f5f5;">Pas Foto</div>`;
+
+  const sumberHtml = sumberInfo
+    ? `<p style="margin-bottom:2mm;">Saya mendapatkan informasi mengenai lowongan pekerjaan ini dari <strong>${sumberInfo}</strong>.</p>`
+    : '';
+
+  const prestasiHtml = prestasi
+    ? `, dan memiliki ${prestasi}`
+    : '';
+
+  const lampiranHtml = lampiranList.map((l, i) => `<li>${i+1}. ${l}</li>`).join('');
+
+  const pend = jurusan ? `${pendidikan} - ${jurusan}` : pendidikan;
+
+  const html = `
+    <div class="surat-header">
+      <div class="surat-kota-tanggal">
+        <p style="margin:0;">${kota}, ${tanggal}</p>
+      </div>
+      ${fotoHtml}
+    </div>
+
+    <div class="surat-perihal" style="margin-bottom:4mm;">
+      <table>
+        <tr><td style="width:70px;">Perihal</td><td style="width:8px;">:</td><td><strong>${perihal}</strong></td></tr>
+        <tr><td>Lampiran</td><td>:</td><td>${lampiranList.length} (${terbilangLampiran(lampiranList.length)}) Berkas</td></tr>
+      </table>
+    </div>
+
+    <div class="surat-tujuan" style="margin-bottom:5mm;">
+      <p>Kepada Yth.</p>
+      <p>${tujuanNama}</p>
+      <p><strong>${tujuanPerusahaan}</strong></p>
+      <p>${tujuanAlamat}</p>
+    </div>
+
+    <div class="surat-body">
+      <p>Dengan hormat,</p>
+      ${sumberHtml}
+      <p>Saya yang bertanda tangan di bawah ini, dengan ini mengajukan permohonan untuk dapat diterima sebagai karyawan pada perusahaan yang Bapak/Ibu pimpin, khususnya untuk posisi <strong>${posisi}</strong>${prestasiHtml}.</p>
+      <p>Adapun data diri saya adalah sebagai berikut:</p>
+    </div>
+
+    <div class="surat-datadiri" style="margin-bottom:4mm;">
+      <table>
+        <tr><td>Nama Lengkap</td><td>:</td><td>${nama}</td></tr>
+        <tr><td>Tempat, Tgl. Lahir</td><td>:</td><td>${tempatLahir}, ${tglLahir}</td></tr>
+        <tr><td>Jenis Kelamin</td><td>:</td><td>${jenisKelamin}</td></tr>
+        <tr><td>Alamat</td><td>:</td><td>${alamat}</td></tr>
+        <tr><td>Pendidikan</td><td>:</td><td>${pend}</td></tr>
+        <tr><td>No. HP / Telepon</td><td>:</td><td>${noHp}</td></tr>
+        <tr><td>E-Mail</td><td>:</td><td>${email}</td></tr>
+      </table>
+    </div>
+
+    <div class="surat-body">
+      <p>Sebagai bahan pertimbangan, bersama surat lamaran ini saya lampirkan berkas-berkas sebagai berikut:</p>
+    </div>
+
+    <div class="surat-lampiran" style="margin-bottom:4mm;">
+      <ol style="list-style:none;padding-left:0;margin:0;">
+        ${lampiranHtml}
+      </ol>
+    </div>
+
+    <div class="surat-body">
+      <p>Demikian surat lamaran pekerjaan ini saya buat dengan sebenar-benarnya. Besar harapan saya untuk dapat diberikan kesempatan wawancara dan bergabung bersama perusahaan yang Bapak/Ibu pimpin. Atas perhatian dan kebijaksanaan Bapak/Ibu, saya ucapkan terima kasih.</p>
+    </div>
+
+    <div class="surat-ttd">
+      <div class="surat-ttd-box">
+        <p style="margin:0;">Hormat saya,</p>
+        <div class="ttd-space"></div>
+        <p style="margin:0;"><strong><u>${nama}</u></strong></p>
+      </div>
+    </div>
+  `;
+
+  el('lamaranPaper').innerHTML = html;
+  el('lamaranResult').style.display = 'block';
+  el('lamaranPlaceholder').style.display = 'none';
+}
+
+function terbilangLampiran(n) {
+  const arr = ['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh'];
+  return arr[n] || n;
+}
+
+// ============================================================
+// GENERATE CV
+// ============================================================
+function generateCV() {
+  const foto = v('fotoCVPreview');
+  const nama = v('cvNama') || '[Nama Lengkap]';
+  const tempatLahir = v('cvTempatLahir') || '-';
+  const tglLahir = formatTanggalInput(v('cvTanggalLahir'));
+  const jenisKelamin = v('cvJenisKelamin');
+  const warga = v('cvKewarganegaraan') || 'Indonesia';
+  const statusKawin = v('cvStatusKawin');
+  const agama = v('cvAgama');
+  const alamat = v('cvAlamat') || '-';
+  const telepon = v('cvTelepon') || '-';
+  const email = v('cvEmail') || '-';
+  const kotaTtd = v('cvKotaTtd') || '[Kota]';
+
+  // Pendidikan Formal
+  const pendFormalRows = el('pendFormalList').querySelectorAll('.dynamic-row');
+  let pendFormalHtml = '';
+  let noPF = 1;
+  pendFormalRows.forEach(row => {
+    const inputs = row.querySelectorAll('input');
+    const jenjang = inputs[0].value.trim();
+    const institusi = inputs[1].value.trim();
+    const tahun = inputs[2].value.trim();
+    if (jenjang || institusi) {
+      pendFormalHtml += `<tr><td style="text-align:center;border:1px solid #888;padding:1.5mm 2mm;">${noPF++}</td><td style="border:1px solid #888;padding:1.5mm 2mm;">${jenjang}</td><td style="border:1px solid #888;padding:1.5mm 2mm;">${institusi}</td><td style="text-align:center;border:1px solid #888;padding:1.5mm 2mm;">${tahun}</td></tr>`;
+    }
+  });
+
+  // Pendidikan Non Formal
+  const pendNFRows = el('pendNonFormalList').querySelectorAll('.dynamic-row');
+  let pendNFHtml = '';
+  let noNF = 1;
+  pendNFRows.forEach(row => {
+    const inputs = row.querySelectorAll('input');
+    const kursus = inputs[0].value.trim();
+    const penyelenggara = inputs[1].value.trim();
+    if (kursus) {
+      pendNFHtml += `<tr><td style="text-align:center;border:1px solid #888;padding:1.5mm 2mm;">${noNF++}</td><td style="border:1px solid #888;padding:1.5mm 2mm;">${kursus}</td><td style="border:1px solid #888;padding:1.5mm 2mm;">${penyelenggara}</td></tr>`;
+    }
+  });
+
+  // Pengalaman Kerja
+  const pengRows = el('pengalamanList').querySelectorAll('.dynamic-row');
+  let pengHtml = '';
+  let noPeng = 1;
+  pengRows.forEach(row => {
+    const inputs = row.querySelectorAll('input');
+    const perusahaan = inputs[0].value.trim();
+    const jabatan = inputs[1].value.trim();
+    const periode = inputs[2].value.trim();
+    if (perusahaan || jabatan) {
+      pengHtml += `<tr><td style="text-align:center;border:1px solid #888;padding:1.5mm 2mm;">${noPeng++}</td><td style="border:1px solid #888;padding:1.5mm 2mm;">${perusahaan}</td><td style="border:1px solid #888;padding:1.5mm 2mm;">${jabatan}</td><td style="text-align:center;border:1px solid #888;padding:1.5mm 2mm;">${periode}</td></tr>`;
+    }
+  });
+
+  const fotoHtml = foto
+    ? `<img src="${foto}" class="cv-photo" alt="Foto CV"/>`
+    : `<div class="cv-photo-placeholder">4 x 6</div>`;
+
+  const nonFormalSection = pendNFHtml ? `
+    <div style="font-size:10.5pt;font-weight:bold;margin-top:2mm;margin-bottom:1mm;">Non Formal</div>
+    <table class="cv-pend-table" style="font-size:10pt;width:100%;border-collapse:collapse;">
+      <thead><tr>
+        <th style="width:8mm;border:1px solid #888;padding:1.5mm 2mm;background:#f2f2f2;">No</th>
+        <th style="border:1px solid #888;padding:1.5mm 2mm;background:#f2f2f2;">Nama Kursus / Pelatihan</th>
+        <th style="border:1px solid #888;padding:1.5mm 2mm;background:#f2f2f2;">Penyelenggara</th>
+      </tr></thead>
+      <tbody>${pendNFHtml}</tbody>
+    </table>` : '';
+
+  const pengalamanSection = pengHtml ? `
+    <div class="cv-section-title" style="font-size:11pt;font-weight:bold;text-decoration:underline;margin-top:3mm;margin-bottom:2mm;">C. PENGALAMAN KERJA</div>
+    <table class="cv-pend-table" style="font-size:10pt;width:100%;border-collapse:collapse;">
+      <thead><tr>
+        <th style="width:8mm;border:1px solid #888;padding:1.5mm 2mm;background:#f2f2f2;">No</th>
+        <th style="border:1px solid #888;padding:1.5mm 2mm;background:#f2f2f2;">Nama Perusahaan</th>
+        <th style="border:1px solid #888;padding:1.5mm 2mm;background:#f2f2f2;">Jabatan</th>
+        <th style="width:22mm;border:1px solid #888;padding:1.5mm 2mm;background:#f2f2f2;">Periode</th>
+      </tr></thead>
+      <tbody>${pengHtml}</tbody>
+    </table>` : '';
+
+  const html = `
+    <div class="cv-title-main">DAFTAR RIWAYAT HIDUP</div>
+    <div class="cv-subtitle">(CURRICULUM VITAE)</div>
+
+    <div class="cv-section-title">A. DATA PRIBADI</div>
+    <div class="cv-header-section">
+      ${fotoHtml}
+      <div class="cv-datapribadi" style="flex:1;">
+        <table>
+          <tr><td>Nama Lengkap</td><td>:</td><td>${nama}</td></tr>
+          <tr><td>Tempat, Tgl. Lahir</td><td>:</td><td>${tempatLahir}, ${tglLahir}</td></tr>
+          <tr><td>Jenis Kelamin</td><td>:</td><td>${jenisKelamin}</td></tr>
+          <tr><td>Kewarganegaraan</td><td>:</td><td>${warga}</td></tr>
+          <tr><td>Status Perkawinan</td><td>:</td><td>${statusKawin}</td></tr>
+          <tr><td>Agama</td><td>:</td><td>${agama}</td></tr>
+          <tr><td>Alamat</td><td>:</td><td>${alamat}</td></tr>
+          <tr><td>No. Telepon</td><td>:</td><td>${telepon}</td></tr>
+          <tr><td>Email</td><td>:</td><td>${email}</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="cv-section-title" style="font-size:11pt;font-weight:bold;text-decoration:underline;margin-top:3mm;margin-bottom:2mm;">B. PENDIDIKAN</div>
+    <div style="font-size:10.5pt;font-weight:bold;margin-bottom:1mm;">Formal</div>
+    <table class="cv-pend-table" style="font-size:10pt;width:100%;border-collapse:collapse;">
+      <thead><tr>
+        <th style="width:8mm;border:1px solid #888;padding:1.5mm 2mm;background:#f2f2f2;">No</th>
+        <th style="border:1px solid #888;padding:1.5mm 2mm;background:#f2f2f2;">Jenjang</th>
+        <th style="border:1px solid #888;padding:1.5mm 2mm;background:#f2f2f2;">Nama Institusi</th>
+        <th style="width:22mm;border:1px solid #888;padding:1.5mm 2mm;background:#f2f2f2;">Tahun Lulus</th>
+      </tr></thead>
+      <tbody>${pendFormalHtml || '<tr><td colspan="4" style="border:1px solid #888;padding:2mm;text-align:center;color:#999;">Belum diisi</td></tr>'}</tbody>
+    </table>
+    ${nonFormalSection}
+    ${pengalamanSection}
+
+    <div class="cv-penutup">
+      <p style="margin-top:4mm;margin-bottom:0;">Demikian daftar riwayat hidup ini saya buat dengan sebenar-benarnya, dan dapat dipertanggungjawabkan kebenarannya.</p>
+    </div>
+
+    <div class="cv-ttd">
+      <div class="cv-ttd-box">
+        <p style="margin:0;">${kotaTtd}, ${todayStr}</p>
+        <p style="margin:0;">Hormat Saya,</p>
+        <div class="ttd-space"></div>
+        <p style="margin:0;"><strong><u>${nama}</u></strong></p>
+      </div>
+    </div>
+  `;
+
+  el('cvPaper').innerHTML = html;
+  el('cvResult').style.display = 'block';
+  el('cvPlaceholder').style.display = 'none';
+}
+
+// ============================================================
+// CETAK
+// ============================================================
+function cetakSurat(resultId) {
+  const paperId = resultId === 'lamaranResult' ? 'lamaranPaper' : 'cvPaper';
+  const paper = el(paperId);
+  if (!paper || paper.innerHTML.trim() === '') {
+    alert('Silakan klik Generate terlebih dahulu sebelum mencetak.');
+    return;
+  }
+  const win = window.open('', '_blank', 'width=900,height=700');
+  win.document.write(`
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="UTF-8"/>
+      <title>Cetak Surat</title>
+      <style>
+        @page { size: A4; margin: 0; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 0; background: #fff; font-family: 'Times New Roman', Times, serif; }
+        .a4-paper {
+          width: 210mm; min-height: 297mm; max-height: 297mm;
+          padding: 18mm 20mm 18mm 25mm;
+          font-family: 'Times New Roman', Times, serif;
+          font-size: 11pt; line-height: 1.5; color: #000;
+          overflow: hidden;
+        }
+        .surat-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6mm; }
+        .surat-foto { width: 35mm; height: 45mm; border: 1px solid #999; object-fit: cover; flex-shrink: 0; }
+        .surat-perihal table, .surat-datadiri table { border-collapse: collapse; }
+        .surat-datadiri td { padding: 1px 4px; vertical-align: top; }
+        .surat-datadiri td:first-child { width: 38mm; white-space: nowrap; }
+        .surat-datadiri td:nth-child(2) { width: 8px; text-align: center; }
+        .surat-perihal td { padding: 1px 4px 1px 0; vertical-align: top; }
+        .surat-lampiran ol { margin: 2mm 0 0 0; padding-left: 6mm; }
+        .surat-lampiran li { margin-bottom: 0.5mm; font-size: 10.5pt; }
+        .surat-body { text-align: justify; font-size: 11pt; margin-bottom: 4mm; }
+        .surat-body p { margin-bottom: 2mm; }
+        .surat-ttd { display: flex; justify-content: flex-end; }
+        .surat-ttd-box { text-align: center; font-size: 11pt; }
+        .surat-ttd-box .ttd-space { height: 14mm; }
+        /* CV */
+        .cv-title-main { font-size: 15pt; font-weight: bold; text-align: center; margin-bottom: 1mm; letter-spacing: 1px; text-decoration: underline; }
+        .cv-subtitle { font-size: 10pt; text-align: center; margin-bottom: 3mm; color: #333; }
+        .cv-section-title { font-size: 11pt; font-weight: bold; text-decoration: underline; margin-bottom: 2mm; margin-top: 3mm; }
+        .cv-header-section { display: flex; gap: 6mm; margin-bottom: 5mm; align-items: flex-start; }
+        .cv-photo { width: 30mm; height: 40mm; border: 1px solid #888; object-fit: cover; flex-shrink: 0; }
+        .cv-photo-placeholder { width: 30mm; height: 40mm; border: 1px solid #888; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 9pt; color: #888; flex-shrink: 0; }
+        .cv-datapribadi { flex: 1; }
+        .cv-datapribadi table { border-collapse: collapse; font-size: 10.5pt; width: 100%; }
+        .cv-datapribadi td { padding: 1px 4px 1px 0; vertical-align: top; }
+        .cv-datapribadi td:first-child { width: 42mm; }
+        .cv-datapribadi td:nth-child(2) { width: 10px; }
+        .cv-pend-table { font-size: 10pt; border-collapse: collapse; width: 100%; }
+        .cv-pend-table th { border: 1px solid #888; padding: 1.5mm 2mm; background: #f2f2f2; text-align: center; }
+        .cv-pend-table td { border: 1px solid #888; padding: 1.5mm 2mm; vertical-align: top; }
+        .cv-penutup { font-size: 10.5pt; text-align: justify; margin-top: 4mm; }
+        .cv-ttd { display: flex; justify-content: flex-end; margin-top: 3mm; }
+        .cv-ttd-box { text-align: center; font-size: 10.5pt; }
+        .cv-ttd-box .ttd-space { height: 13mm; }
+      </style>
+    </head>
+    <body>
+      <div class="a4-paper">${paper.innerHTML}</div>
+    </body>
+    </html>
+  `);
+  win.document.close();
+  setTimeout(() => { win.focus(); win.print(); }, 400);
+}
+</script>
+</body>
+</html>
